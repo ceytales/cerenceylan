@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bu sayfa her adreste açılabildiği için bağlantılar sitenin köküne göre çözülür -->
+  <script>document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/cerenceylan/' : '/') + '">');</script>
+  <title>Sayfa bulunamadı | Ceren Ceylan</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/ikon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="img/ikon-64.png">
+  <link rel="apple-touch-icon" href="img/ikon-180.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .kayip { min-height: 72vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 40px; }
+    .kayip .imza { font-family: 'Mrs Saint Delafield', cursive; font-size: clamp(5rem, 16vw, 9rem); line-height: 1; color: #fff; opacity: .9; }
+    .kayip h1 { font-family: var(--baslik); font-weight: 600; letter-spacing: .3em; text-indent: .3em; font-size: clamp(1.1rem, 2.4vw, 1.5rem); margin: 18px 0 14px; }
+    .kayip p { font-family: var(--baslik); font-style: italic; color: var(--soluk); font-size: 1.25rem; max-width: 30em; margin: 0 0 40px; }
+    .kayip .dugmeler { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body data-sayfa="kayip" data-arka="takimyildiz">
+  <header data-ust></header>
+
+  <main class="kayip">
+    <div class="imza belir">404</div>
+    <h1 class="belir">BU SAYFA KAYBOLMUŞ</h1>
+    <p class="belir">Aradığın sayfa burada değil, ama hikâyeler hâlâ yerinde.</p>
+    <div class="dugmeler belir">
+      <a class="dugme" href="index.html">ANA SAYFA</a>
+      <a class="dugme ikincil" href="kitap.html?k=huma">HÜMA KUŞU</a>
+    </div>
+  </main>
+
+  <footer data-alt></footer>
+
+  <script src="js/veri.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

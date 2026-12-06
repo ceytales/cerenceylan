@@ -20,10 +20,11 @@ window.SITE = {
   spotify: "https://open.spotify.com/playlist/0u8dxs0s6IEkHZzi3jiKUw",
 
   haberler: [
+    "Ceytales yayına açıldı.",
     "“Mila Mi Sestro” okurlarla buluştu.",
     "“Güneş Doğdu Diye Kabuslar Neden Bitsin” yayında."
   ],
-  pekYakinda: "Kelimelerin sessizce büyüdüğü yeni bir hikâye yolda…",
+  pekYakinda: "Hüma Kuşu: Will Return",
 
   // Okunma sayacı: her okur, her bölümü ilk açtığında 1 okunma eklenir.
   // Sayılar ücretsiz Abacus servisinde tutulur; servis kapalıysa kitabın "okunmaBaslangic" sayısı gösterilir.
