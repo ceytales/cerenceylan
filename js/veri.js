@@ -82,11 +82,11 @@ window.KITAPLAR = {
     ],
     ithaf: "",
     bolumler: [
-      { ad: "“Gün Nereden Doğar”", tarih: "10.09.2023", dosya: "icerik/gunes/bolum-1.js" },
-      { ad: "“Botevler”", tarih: "17.09.2023", dosya: "icerik/gunes/bolum-2.js" },
-      { ad: "“Koral Bakıcıları Gecesi”", tarih: "24.09.2023", dosya: "icerik/gunes/bolum-3.js" },
-      { ad: "“Karamelli Dondurma”", tarih: "", dosya: "icerik/gunes/bolum-4.js" },
-      { ad: "“Mila Mi Sestro”", tarih: "01.10.2023", dosya: "icerik/gunes/bolum-5.js" }
+      { ad: "“Gün Nereden Doğar”", tarih: "06.12.2026", dosya: "icerik/gunes/bolum-1.js" },
+      { ad: "“Botevler”", tarih: "06.12.2026", dosya: "icerik/gunes/bolum-2.js" },
+      { ad: "“Koral Bakıcıları Gecesi”", tarih: "06.12.2026", dosya: "icerik/gunes/bolum-3.js" },
+      { ad: "“Karamelli Dondurma”", tarih: "06.12.2026", dosya: "icerik/gunes/bolum-4.js" },
+      { ad: "“Mila Mi Sestro”", tarih: "06.12.2026", dosya: "icerik/gunes/bolum-5.js" }
     ]
   },
 
