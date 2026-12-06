@@ -1,41 +1,46 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <title>Hakkımda | Ceren Ceylan</title>
-    <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-    <style>
-        body { margin: 0; background-color: #000; color: #fff; font-family: 'Times New Roman', serif; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 30px 60px; }
-        .logo { font-family: 'Mrs Saint Delafield', cursive; font-size: 3rem; text-decoration: none; color: #fff; }
-        .nav-links { display: flex; gap: 20px; align-items: center; }
-        .nav-links a { color: #fff; text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; }
-
-        .about-container { 
-            display: flex; max-width: 1000px; margin: 100px auto; gap: 50px; align-items: center; padding: 20px;
-        }
-        .about-image { width: 400px; border-radius: 5px; box-shadow: 0 0 30px rgba(255,255,255,0.1); }
-        .about-text { flex: 1; line-height: 1.8; font-size: 1.1rem; color: #ccc; }
-        h2 { color: #fff; font-size: 2.5rem; letter-spacing: 5px; margin-bottom: 20px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hakkımda | Ceren Ceylan</title>
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-    <header>
-        <a href="index.html" class="logo">Ceren Ceylan</a>
-        <div class="nav-links">
-            <a href="hakkimda.html">HAKKIMDA</a>
-            <a href="album.html">ALBÜM</a>
-            <a href="iletisim.html">İLETİŞİM</a>
-        </div>
-    </header>
+<body data-sayfa="hakkimda" data-arka="zambak">
+  <header data-ust></header>
 
-    <div class="about-container">
-        <img src="profil-fotografin.jpg" class="about-image" alt="Ceren Ceylan">
-        <div class="about-text">
-            <h2>Hakkımda</h2>
-            <p>Buraya kendi biyografini ekleyebilirsin. Örneğin: "Kelimelerin gücüne inanan, geceyi kağıda dökmeyi seven bir yazar..."</p>
-            <p>Edebi yolculuğundan, ilham kaynaklarından ve okurlarınla kurduğun o özel bağdan bahsedebilirsin.</p>
-        </div>
-    </div>
+  <main class="kap">
+    <h1 class="sayfa-basligi belir">Hakkımda</h1>
+    <section class="hakkimda uzun">
+      <img class="belir" src="img/profil.jpg" alt="Ceren Ceylan">
+      <div class="yazi belir">
+        <!-- BİYOGRAFİ: Her paragraf <p>...</p> arasında. -->
+        <p>Selam, Ceylan ben.</p>
+        <p>Okurlarım genelde cey der.</p>
+        <p>Dürüst olmak gerekirse kendimden bahsetmem gereken bu yazıyı yazmakta oldukça zorlanıyorum. Bu nedenle olabildiğince kısa keseceğim :)</p>
+        <p>13 Kasım 2006’da doğdum Tatvan’da doğdum, Bitlis’in bir ilçesinde. Birçok şehri görerek büyüsem de karakterimin şekillendiği yıllarda Karadeniz’in kalplerinde dolaştım. Lise eğitimimi Rize’de tamamladıktan sonra İstanbul’a taşındım ve şimdi de Kocaeli Üniversitesi’nde endüstri mühendisliği okuyorum.</p>
+        <p>Hakkımda söyleyebileceğim materyal bilgiler bunlarla sınırlı. Kısaca bu sitenin açılmasına vesile olan kitaplarımla, benim nasıl tanıştığımdan bahsedeyim.</p>
+        <p>28 Şubat 2024.</p>
+        <p>Günlerce aklımda dolanan, iki kişinin yıllar sonra karşılaşıp birbirlerine “neden” diye sorduğu o pasajı yazmamak için dirensem de en sonunda “yazayım ve bitsin” düşüncesiyle parmaklarımın oda arkadaşımın bilgisayar klavyesinde bir akşam vakti dolaşmasıyla başladı.</p>
+        <p>Biter sandığım hesaplaşma bitmedi. Aklımda dönüp durdular. Bir karakterden çok daha fazlasına dönüştüler. Dertlerini dinlediğim bir arkadaş, tedavisine yardımcı olmaya çalıştığım bir danışan, sokakta ağlarken gördüğüm için üzüldüğüm öylesini biri gibi.</p>
+        <p>Günlükler, yalnızlığımı paylaştığım defterler, karaladığımı düşündüğüm birkaç mısralık şiirler yerini aklımda ve kalbimde kendilerine yer bulan, beni seçen insanların hikayelerine dönüştüler.</p>
+        <p>Şimdilerde anlıyorum başlarda yazmaktan bu kadar korkmamanın sebebi onların hikayesini onlara layık yazamamaktan çekinmemdi. Sanırım anlaşılmamak bir noktaya kadar cannımı o kadar acıttı ki aynısını kalbimde yaşattığım onlarcasına hissettirmekten korktum.</p>
+        <p>Her biri hayatımdan ve çevremdeki hayatlardan kopup ortak bir ruhta birleşmişti. Gerçek değiller, biliyorum.</p>
+        <p>Ama gerçeği yansıtıyorlar.</p>
+        <p>Yıllarca yazdım ama yazan biri olduğumu kabul etmek de yıllarımı aldı. Burası benim için güvenli bölgelerimden biriydi. Ne zaman dünya üzerinde benim için artık gerçekten güvenli bölge kalmadı o zaman o kitaplarımın kapısını sizlere araladım. Bazılarınız şöyle bir kapıdan baktı, bazılarınız içeri girdi, bazılarınız için her biri tıpkı benim oldukları gibi sizin de dostunuz oldu.</p>
+        <p>Ölüm beni en değerlimden vurduğunda beni hayatta tutan tek şey yazmak oldu. Onların hikayesini anlatmak benim için sanki bir sorumluluk haline geldi. Onlar vesilesiyle aslında kimi anlatmak, kimi anlaşılır kılmak istedim henüz bu soruyu cevaplayamadım.</p>
+        <p>Hep söylerim, bazen yaptığın ufacık bir şeyin başka bir insada ne kadar büyük bir etki yaratacağını tahmin bile edemezsin. İyi ya da kötü…</p>
+        <p>Sadece okuduğunuzu düşünüyorsanız lütfen bunu yanında hayatta kalmaya çalışan 17 yaşında bir genç kızın elinden tuttuğunuzu da hatırlayın ve bence bununla gurur duyun. Bu benim için gerçekten çok özeldi ve son nefesime kadar minnettar kalacağım.</p>
+        <p>Ve bundan sonra kapıdan içeri girmeyi seçecek olanlar için, hepiniz hoşgeldiniz. Buradaki masada hepiniz için bir tabak ve gayeleri sadece anlaşılmaktan ziyade sizi anlamaya hazır onlarca karakterim var.</p>
+        <p>7 Temmuz 2024’te size araladığım o kapı daima sizin için açık olacak.</p>
+        <div class="imza">Ceren Ceylan</div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-alt></footer>
+
+  <script src="js/veri.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>

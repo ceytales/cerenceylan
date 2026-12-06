@@ -1,40 +1,59 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <title>İletişim | Ceren Ceylan</title>
-    <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-    <style>
-        body { margin: 0; background-color: #000; color: #fff; font-family: 'Times New Roman', serif; display: flex; flex-direction: column; align-items: center; }
-        header { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 30px 60px; box-sizing: border-box;}
-        .logo { font-family: 'Mrs+Saint+Delafield', cursive; font-size: 3rem; text-decoration: none; color: #fff; }
-        
-        .contact-form { width: 100%; max-width: 600px; padding: 50px 20px; }
-        h2 { text-align: center; letter-spacing: 5px; margin-bottom: 40px; }
-        input, textarea { 
-            width: 100%; background: #111; border: 1px solid #333; color: #fff; 
-            padding: 15px; margin-bottom: 20px; box-sizing: border-box; font-family: inherit;
-        }
-        button { 
-            width: 100%; background: transparent; color: #fff; border: 1px solid #fff; 
-            padding: 15px; cursor: pointer; letter-spacing: 3px; transition: 0.3s;
-        }
-        button:hover { background: #fff; color: #000; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim | Ceren Ceylan</title>
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-    <header>
-        <a href="index.html" class="logo">Ceren Ceylan</a>
-    </header>
+<body data-sayfa="iletisim" data-arka="takimyildiz">
+  <header data-ust></header>
 
-    <div class="contact-form">
-        <h2>BANA ULAŞIN</h2>
-        <form action="mailto:seninmailadresin@gmail.com" method="post" enctype="text/plain">
-            <input type="text" name="isim" placeholder="Adınız" required>
-            <input type="email" name="email" placeholder="E-posta Adresiniz" required>
-            <textarea name="mesaj" rows="7" placeholder="Mesajınız..." required></textarea>
-            <button type="submit">GÖNDER</button>
-        </form>
-    </div>
+  <main class="kap">
+    <h1 class="sayfa-basligi belir">İletişim</h1>
+    <section class="iletisim-izgara">
+      <div class="cam iletisim-kart belir">
+        <h2>Bana Ulaşın</h2>
+        <p>Hikâyeler hakkındaki düşüncelerini, sorularını ya da sadece bir merhabayı duymak isterim.</p>
+        <div id="kanallar"></div>
+      </div>
+      <form class="cam iletisim-kart form belir" id="form">
+        <label for="isim">ADINIZ</label>
+        <input id="isim" name="isim" required autocomplete="name">
+        <label for="eposta">E-POSTA ADRESİNİZ</label>
+        <input id="eposta" name="eposta" type="email" required autocomplete="email">
+        <label for="mesaj">MESAJINIZ</label>
+        <textarea id="mesaj" name="mesaj" required></textarea>
+        <button class="dugme" type="submit">GÖNDER</button>
+        <p class="form-not" id="not" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer data-alt></footer>
+
+  <script src="js/veri.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('kanallar').innerHTML = `
+      <a class="kanal" href="${SITE.instagram}" target="_blank" rel="noopener">${IKON.instagram}<div><b>INSTAGRAM</b><small>@ceylance13</small></div></a>
+      <a class="kanal" href="${SITE.whatsapp}" target="_blank" rel="noopener">${IKON.whatsapp}<div><b>WHATSAPP KANALI</b><small>Yeni bölüm duyuruları</small></div></a>`;
+
+    const form = document.getElementById('form'), not = document.getElementById('not');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!SITE.eposta) {
+        not.textContent = 'E-posta adresi henüz ayarlanmadı. Şimdilik Instagram ya da WhatsApp üzerinden ulaşabilirsin.';
+        return;
+      }
+      const v = Object.fromEntries(new FormData(form));
+      const konu = encodeURIComponent(`Siteden mesaj: ${v.isim}`);
+      const govde = encodeURIComponent(`${v.mesaj}\n\n— ${v.isim} (${v.eposta})`);
+      location.href = `mailto:${SITE.eposta}?subject=${konu}&body=${govde}`;
+      not.textContent = 'E-posta uygulaman açılıyor…';
+    });
+  });
+  </script>
 </body>
 </html>

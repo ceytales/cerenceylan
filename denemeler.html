@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denemeler | Ceren Ceylan</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-sayfa="denemeler" data-arka="mor yildiz">
+  <header data-ust></header>
+
+  <main class="kap">
+    <section class="cam deneme-panel belir">
+      <h1 class="sayfa-basligi">Denemeler</h1>
+      <ul class="bolum-listesi deneme-listesi" id="liste"></ul>
+    </section>
+  </main>
+
+  <footer data-alt></footer>
+
+  <script src="js/veri.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const d = KITAPLAR.deneme;
+    document.getElementById('liste').innerHTML = d.bolumler.map((b, i) => b.dosya
+      ? `<li><a href="oku.html?k=deneme&b=${i + 1}"><span>${kacis(b.ad)}</span><span class="tarih">${kacis(b.tarih || '')}</span></a></li>`
+      : `<li><div class="kilitli"><span>${kacis(b.ad)}<em>YAKINDA</em></span></div></li>`
+    ).join('');
+  });
+  </script>
+</body>
+</html>

@@ -1,154 +1,112 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceren Ceylan | Portfolyo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            background-color: #000;
-            background-image: url('arka-plan.jpg');
-            background-size: cover;
-            background-attachment: fixed;
-            color: #fff;
-            font-family: 'Times New Roman', Times, serif;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 30px 60px;
-            box-sizing: border-box;
-            z-index: 100;
-        }
-
-        .logo { font-family: 'Mrs Saint Delafield', cursive; font-size: 3.5rem; text-decoration: none; color: #fff; }
-        .nav-links { display: flex; gap: 20px; align-items: center; }
-        .nav-links a { color: #fff; text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; }
-        .social-icons img { width: 25px; transition: 0.3s; }
-
-        .main-content {
-            display: flex;
-            flex: 1;
-            align-items: center;
-            padding: 0 100px;
-            position: relative;
-        }
-
-        .quote-side { flex: 1; padding-right: 50px; }
-        .quote-container { display: none; }
-        .quote-container.active { display: block; animation: fadeIn 1s; }
-        .quote-container p { font-size: 1.5rem; font-style: italic; opacity: 0.8; line-height: 1.6; }
-
-        .book-side { 
-            flex: 1; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            position: relative;
-        }
-
-        .book-wrapper { display: none; text-align: center; text-decoration: none; color: #fff; }
-        .book-wrapper.active { display: block; animation: fadeIn 1s; }
-        
-        .book-cover { 
-            width: 320px; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.7); 
-            border-radius: 4px;
-            transition: 0.5s;
-        }
-        .book-cover:hover { transform: scale(1.05) rotateY(10deg); }
-
-        .book-title { margin-top: 25px; font-size: 1.2rem; letter-spacing: 5px; text-transform: uppercase; }
-
-        .nav-arrow {
-            background: none; border: none; color: #fff; font-size: 2.5rem;
-            cursor: pointer; opacity: 0.3; transition: 0.3s; position: absolute; top: 50%;
-            z-index: 10;
-        }
-        .nav-arrow:hover { opacity: 1; }
-        .prev-arrow { left: -50px; }
-        .next-arrow { right: -50px; }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        footer { padding: 30px; text-align: center; font-size: 0.7rem; opacity: 0.3; letter-spacing: 2px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceren Ceylan</title>
+  <meta name="description" content="Ceren Ceylan'ın kitapları, denemeleri ve hikâyeleri.">
+  <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body data-sayfa="ana" data-arka="zambak takimyildiz">
+  <header data-ust></header>
 
-<header>
-    <a href="index.html" class="logo">Ceren Ceylan</a>
-    <div class="nav-links">
-        <a href="hakkimda.html">HAKKIMDA</a>
-        <a href="album.html">ALBÜM</a>
-        <a href="iletisim.html">İLETİŞİM</a>
-        <div class="social-icons">
-            <a href="https://www.instagram.com/ceylance13?igsh=MTVhMGFxNWZlZ2NlNA%3D%3D&utm_source=qr" target="_blank"><img src="instagram-logo.png" alt="Instagram"></a>
-            <a href="https://whatsapp.com/channel/0029Vb6ljN6FcowBLg3qWW2S" target="_blank"><img src="whatsapp-logo.png" alt="WhatsApp"></a>
-        </div>
-    </div>
-</header>
+  <main>
+    <section class="vitrin">
+      <div class="alintilar" id="alintilar"></div>
+      <div class="raf">
+        <div class="raf-ic" id="raf"></div>
+        <button class="ok sol" id="geri" aria-label="Önceki kitap">&#10094;</button>
+        <button class="ok sag" id="ileri" aria-label="Sonraki kitap">&#10095;</button>
+        <div class="noktalar" id="noktalar" style="grid-area:2/1"></div>
+      </div>
+      <a href="#haberler" class="asagi">KEŞFET</a>
+    </section>
 
-<div class="main-content">
-    <div class="quote-side">
-        <div class="quote-container active">
-            <p>"Gün doğmadan doğar. Papatyalarla süslü bir bisikletin ardındaki umut..."</p>
-        </div>
-        <div class="quote-container">
-            <p>"Hüma Kuşu'nun sessiz çığlığı, gökyüzünün en karanlık noktasında yankılanıyordu."</p>
-        </div>
-    </div>
+    <section class="haber-bolumu" id="haberler">
+      <div class="altin-isik" aria-hidden="true"><i class="leke l1"></i><i class="leke l2"></i></div>
+      <div class="kap haber-izgara">
+        <article class="cam haber-kart belir">
+          <h2>Havadisler</h2>
+          <ul id="haber-listesi"></ul>
+        </article>
+        <article class="cam haber-kart belir">
+          <h2>Pek Yakında</h2>
+          <p class="yakinda" id="pek-yakinda"></p>
+        </article>
+      </div>
+    </section>
 
-    <div class="book-side">
-        <button class="nav-arrow prev-arrow" onclick="changeSlide(-1)">&#10094;</button>
-        
-        <a href="kitap-detay-gunes.html" class="book-wrapper active">
-            <img src="gunesi-beklerken.jpg" class="book-cover">
-            <div class="book-title">GÜNEŞİ BEKLERKEN</div>
-        </a>
+    <section class="melodi kap belir" id="melodi">
+      <div class="duman-gece" aria-hidden="true"><i class="leke l1"></i><i class="leke l2"></i><i class="leke l3"></i></div>
+      <div class="cam melodi-kart">
+        <h2>Kelimelerin Melodisi</h2>
+        <div id="spotify"></div>
+      </div>
+    </section>
+  </main>
 
-        <a href="kitap-detay-huma.html" class="book-wrapper">
-            <img src="huma.jpg" class="book-cover">
-            <div class="book-title">HÜMA KUŞU</div>
-        </a>
+  <footer data-alt></footer>
 
-        <button class="nav-arrow next-arrow" onclick="changeSlide(1)">&#10095;</button>
-    </div>
-</div>
+  <script src="js/veri.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const kitaplar = Object.entries(KITAPLAR).filter(([, k]) => !k.vitrindeGizle);
+    const raf = document.getElementById('raf');
+    const alintilar = document.getElementById('alintilar');
+    const noktalar = document.getElementById('noktalar');
 
-<footer>© 2024 CEREN CEYLAN | TÜM HAKLARI SAKLIDIR</footer>
+    kitaplar.forEach(([id, k], i) => {
+      raf.insertAdjacentHTML('beforeend', `
+        <a class="kitap-kart" href="kitap.html?k=${id}">
+          <img src="${k.kapak}" alt="${kacis(k.ad)} kapağı">
+          <div class="ad">${kacis(k.ad)}</div>
+        </a>`);
+      alintilar.insertAdjacentHTML('beforeend', `
+        <blockquote class="alinti">“${kacis(k.alinti)}”<cite>— ${kacis(k.ad.toLocaleUpperCase('tr'))}</cite></blockquote>`);
+      noktalar.insertAdjacentHTML('beforeend', `<button aria-label="${kacis(k.ad)}"></button>`);
+    });
 
-<script>
-    let currentSlide = 0;
-    const books = document.querySelectorAll('.book-wrapper');
-    const quotes = document.querySelectorAll('.quote-container');
-
-    function showSlide(index) {
-        books[currentSlide].classList.remove('active');
-        quotes[currentSlide].classList.remove('active');
-        currentSlide = (index + books.length) % books.length;
-        books[currentSlide].classList.add('active');
-        quotes[currentSlide].classList.add('active');
+    const kartlar = raf.children, satirlar = alintilar.children, nokta = noktalar.children;
+    let simdi = 0, zamanlayici;
+    function goster(i) {
+      kartlar[simdi].classList.remove('aktif'); kartlar[simdi].classList.add('cikis');
+      satirlar[simdi].classList.remove('aktif'); nokta[simdi].classList.remove('aktif');
+      const eski = kartlar[simdi];
+      setTimeout(() => eski.classList.remove('cikis'), 900);
+      simdi = (i + kartlar.length) % kartlar.length;
+      kartlar[simdi].classList.add('aktif'); satirlar[simdi].classList.add('aktif'); nokta[simdi].classList.add('aktif');
     }
+    function baslat() { clearInterval(zamanlayici); zamanlayici = setInterval(() => goster(simdi + 1), 7000); }
+    kartlar[0].classList.add('aktif'); satirlar[0].classList.add('aktif'); nokta[0].classList.add('aktif');
+    document.getElementById('geri').onclick = () => { goster(simdi - 1); baslat(); };
+    document.getElementById('ileri').onclick = () => { goster(simdi + 1); baslat(); };
+    [...nokta].forEach((n, i) => n.onclick = () => { goster(i); baslat(); });
+    raf.addEventListener('mouseenter', () => clearInterval(zamanlayici));
+    raf.addEventListener('mouseleave', baslat);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { goster(simdi + 1); baslat(); }
+      if (e.key === 'ArrowLeft') { goster(simdi - 1); baslat(); }
+    });
+    let dokunX = null;
+    raf.addEventListener('touchstart', e => dokunX = e.touches[0].clientX, { passive: true });
+    raf.addEventListener('touchend', e => {
+      if (dokunX === null) return;
+      const fark = e.changedTouches[0].clientX - dokunX;
+      if (Math.abs(fark) > 40) { goster(simdi + (fark < 0 ? 1 : -1)); baslat(); }
+      dokunX = null;
+    });
+    if (kartlar.length > 1) baslat();
 
-    function changeSlide(n) {
-        showSlide(currentSlide + n);
-    }
+    document.getElementById('haber-listesi').innerHTML = SITE.haberler.map(h => `<li>${kacis(h)}</li>`).join('');
+    document.getElementById('pek-yakinda').textContent = SITE.pekYakinda;
 
-    // 5 saniyede bir otomatik değişim
-    setInterval(() => {
-        changeSlide(1);
-    }, 5000);
-</script>
-
+    const sp = document.getElementById('spotify');
+    const m = (SITE.spotify || '').match(/open\.spotify\.com\/(playlist|album|track)\/([A-Za-z0-9]+)/);
+    sp.innerHTML = m
+      ? `<iframe src="https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify çalma listesi"></iframe>`
+      : `<div class="melodi-bos">Hikâyelere eşlik eden şarkılar çok yakında burada…</div>`;
+  });
+  </script>
 </body>
 </html>

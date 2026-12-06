@@ -1,152 +1,160 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Güneşi Beklerken | Bölüm 1</title>
-    <style>
-        /* Wattpad Tarzı Okuma Odaklı Tasarım */
-        body {
-            background-color: #fdfaf6; /* Kağıt dokusu rengi */
-            margin: 0;
-            padding: 0;
-            color: #2c2c2c;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* Üst Gezinti Çubuğu */
-        .nav-bar {
-            width: 100%;
-            padding: 15px 0;
-            background: white;
-            border-bottom: 1px solid #eee;
-            position: sticky;
-            top: 0;
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-        }
-
-        .nav-bar a {
-            text-decoration: none;
-            color: #8b4513;
-            font-family: sans-serif;
-            font-size: 0.85rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Okuma Alanı */
-        .reading-container {
-            max-width: 700px; /* Okuma kolaylığı için ideal genişlik */
-            background: white;
-            margin: 40px 20px;
-            padding: 80px 60px;
-            box-shadow: 0 0 40px rgba(0,0,0,0.03);
-            border-radius: 2px;
-        }
-
-        .book-info-header {
-            text-align: center;
-            margin-bottom: 60px;
-            border-bottom: 1px double #eee;
-            padding-bottom: 30px;
-        }
-
-        .book-info-header span {
-            font-family: sans-serif;
-            color: #999;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-        }
-
-        h1 {
-            font-family: 'Georgia', serif;
-            font-size: 2.8rem;
-            margin: 10px 0;
-            color: #1a1a1a;
-        }
-
-        /* Ana Metin Bölümü */
-        .story-content {
-            font-family: 'Georgia', serif;
-            font-size: 1.3rem; /* Büyük ve rahat font */
-            line-height: 2; /* Wattpad gibi geniş satır aralığı */
-            color: #333;
-            text-align: justify;
-        }
-
-        .story-content p {
-            margin-bottom: 30px;
-            text-indent: 30px; /* Paragraf başı boşluğu */
-        }
-
-        /* Alt Gezinti */
-        .chapter-footer {
-            margin-top: 80px;
-            padding-top: 30px;
-            border-top: 1px solid #eee;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            background: #1a1a1a;
-            color: white !important;
-            text-decoration: none;
-            border-radius: 30px;
-            font-family: sans-serif;
-            font-size: 0.8rem;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: #8b4513;
-            transform: translateY(-2px);
-        }
-
-        /* Mobil Uyumluluk */
-        @media (max-width: 600px) {
-            .reading-container {
-                padding: 40px 20px;
-            }
-            h1 { font-size: 2rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceren Ceylan</title>
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    // Tema ve yazı boyutu sayfa çizilmeden uygulanır (beyaz parlama olmasın)
+    try {
+      const a = JSON.parse(localStorage.getItem('cc-ayar') || '{}');
+      document.documentElement.style.setProperty('--okuma-boyut', (a.boyut || 1.25) + 'rem');
+      document.documentElement.dataset.tema = a.tema || 'siyah';
+    } catch {}
+  </script>
 </head>
-<body>
-
-    <div class="nav-bar">
-        <a href="index.html">🏠 Kütüphane</a>
-        <a href="kitap-detay.html">📖 Tanıtım</a>
+<body class="okuma">
+  <div class="ilerleme" id="ilerleme"></div>
+  <header class="okuma-ust" id="ust">
+    <a href="index.html" class="logo">Ceren Ceylan</a>
+    <div class="orta"><a id="geri-link" href="index.html"></a></div>
+    <div class="araclar">
+      <button class="arac" id="ayar-dugme" aria-expanded="false" aria-controls="ayar" title="Okuma ayarları">Aa</button>
+      <div class="ayar-paneli" id="ayar" role="dialog" aria-label="Okuma ayarları">
+        <h4>YAZI BOYUTU</h4>
+        <div class="satir">
+          <button data-boyut="-1" aria-label="Küçült" style="font-size:.9rem">A−</button>
+          <button data-boyut="0" aria-label="Varsayılan">A</button>
+          <button data-boyut="1" aria-label="Büyüt" style="font-size:1.25rem">A+</button>
+        </div>
+        <h4>ZEMİN</h4>
+        <div class="satir">
+          <button class="t-siyah" data-tema="siyah">Siyah</button>
+          <button class="t-gece" data-tema="gece">Gece</button>
+          <button class="t-sepya" data-tema="sepya">Sepya</button>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <div class="reading-container">
-        <div class="book-info-header">
-            <span>Güneşi Beklerken</span>
-            <h1>Bölüm 1: İlk Işık</h1>
-        </div>
-        
-        <div class="story-content">
-            <p>Gökyüzü henüz tamamen aydınlanmamıştı. Ceren, bisikletinin sepetindeki papatyaları düzelterek denizin kokusunu içine çekti. Her sabah olduğu gibi, güneşin o ilk ışıklarının denizin ufkunda belirmesini bekliyordu.</p>
-            
-            <p>Bazı insanlar için beklemek bir kayıptı, ama onun için beklemek bir umuttu. "Gün doğmadan doğar," diye fısıldadı kendi kendine. Bu söz, annesinden kalan en değerli mirastı. Sahilin sessizliği, dalgaların hafif hışırtısı ve yaklaşan güneşin vaadi...</p>
+  <main class="okuma-alani dar">
+    <div class="bolum-bas" id="bas"></div>
+    <article class="metin ilk-harf" id="metin"><p class="yukleniyor">Bölüm yükleniyor…</p></article>
+    <nav class="bolum-gecis" id="gecis"></nav>
+  </main>
 
-            <p>İşte hikaye böyle başladı. Hayatın tüm karmaşasına rağmen, bir bisikletin selesinde taşınan o saf niyetlerle.</p>
-        </div>
+  <footer data-alt></footer>
 
-        <div class="chapter-footer">
-            <a href="kitap-detay.html" class="btn" style="background: #999;">Geri Dön</a>
-            <a href="#" class="btn">Sonraki Bölüm →</a>
-        </div>
-    </div>
+  <script src="js/veri.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/firebase-ayar.js"></script>
+  <script type="module" src="js/yorumlar.js"></script>
+  <script>
+  (function () {
+    const kId = parametre('k');
+    const no = parseInt(parametre('b'), 10) || 1;
+    const k = KITAPLAR[kId];
+    if (!k || !k.bolumler[no - 1]) { location.replace('index.html'); return; }
+    const b = k.bolumler[no - 1];
+    const deneme = kId === 'deneme';
+    const geriHref = deneme ? 'denemeler.html' : `kitap.html?k=${kId}`;
 
-    <footer style="padding: 40px; color: #ccc; font-family: sans-serif; font-size: 0.7rem;">
-        CEREN CEY
+    /* --- Tema / yazı boyutu --- */
+    let ayar = {};
+    try { ayar = JSON.parse(localStorage.getItem('cc-ayar') || '{}'); } catch {}
+    const uygula = () => {
+      document.body.classList.remove('tema-siyah', 'tema-gece', 'tema-sepya');
+      document.body.classList.add('tema-' + (ayar.tema || 'siyah'));
+      document.documentElement.style.setProperty('--okuma-boyut', (ayar.boyut || 1.25) + 'rem');
+      document.querySelectorAll('[data-tema]').forEach(d => d.classList.toggle('secili', d.dataset.tema === (ayar.tema || 'siyah')));
+      try { localStorage.setItem('cc-ayar', JSON.stringify(ayar)); } catch {}
+    };
+    uygula();
+    const panel = document.getElementById('ayar'), ayarD = document.getElementById('ayar-dugme');
+    ayarD.onclick = e => { e.stopPropagation(); const a = panel.classList.toggle('acik'); ayarD.setAttribute('aria-expanded', a); };
+    document.addEventListener('click', e => { if (!panel.contains(e.target)) { panel.classList.remove('acik'); ayarD.setAttribute('aria-expanded', false); } });
+    panel.querySelectorAll('[data-boyut]').forEach(d => d.onclick = () => {
+      const v = +d.dataset.boyut;
+      ayar.boyut = v === 0 ? 1.25 : Math.min(1.75, Math.max(1, (ayar.boyut || 1.25) + v * .125));
+      uygula();
+    });
+    panel.querySelectorAll('[data-tema]').forEach(d => d.onclick = () => { ayar.tema = d.dataset.tema; uygula(); });
+
+    /* --- Başlık --- */
+    document.title = `${b.ad.replace(/[“”"]/g, '')} | ${k.ad}`;
+    const geriLink = document.getElementById('geri-link');
+    geriLink.href = geriHref; geriLink.textContent = k.ad;
+    document.getElementById('bas').innerHTML = `
+      <a class="kitap" href="${geriHref}">${kacis(k.ad)}</a>
+      <h1>${kacis(b.ad)}</h1>
+      <div class="bilgi">${kacis(b.etiket !== undefined ? b.etiket : (deneme ? '' : `${no}. Bölüm`))}${b.tarih ? ' · ' + kacis(b.tarih) : ''}<span id="sure"></span></div>
+      <div class="cizgi"></div>`;
+
+    /* --- Önceki / sonraki --- */
+    const komsu = yon => { for (let i = no - 1 + yon; i >= 0 && i < k.bolumler.length; i += yon) if (k.bolumler[i].dosya) return i + 1; return null; };
+    const onceki = komsu(-1), sonraki = komsu(1);
+    const link = (n, ad, cls) => `<a class="${cls}" href="oku.html?k=${kId}&b=${n}"><small>${cls === 'sonraki' ? 'SONRAKİ ›' : '‹ ÖNCEKİ'}</small><span>${kacis(ad)}</span></a>`;
+    document.getElementById('gecis').innerHTML =
+      (onceki ? link(onceki, k.bolumler[onceki - 1].ad, 'onceki') : '') +
+      (sonraki ? link(sonraki, k.bolumler[sonraki - 1].ad, 'sonraki')
+               : `<a class="sonraki" href="${geriHref}"><small>${deneme ? 'TÜM DENEMELER ›' : 'BÖLÜMLER ›'}</small><span>${kacis(k.ad)}</span></a>`);
+    document.addEventListener('keydown', e => {
+      if (e.target.closest('input, textarea')) return;
+      if (e.key === 'ArrowRight' && sonraki) location.href = `oku.html?k=${kId}&b=${sonraki}`;
+      if (e.key === 'ArrowLeft' && onceki) location.href = `oku.html?k=${kId}&b=${onceki}`;
+    });
+
+    /* --- Metni yükle (icerik/... dosyası bolumYukle() çağırır) --- */
+    const metinEl = document.getElementById('metin');
+    window.bolumYukle = function (yazi) {
+      const satirlar = yazi.replace(/\r/g, '').split('\n').map(s => s.trim()).filter(Boolean);
+      while (satirlar.length && /^[*✦•·\-—~\s]{3,}$/.test(satirlar[0])) satirlar.shift();  // baştaki ayraç gereksiz
+      metinEl.innerHTML = satirlar.map(s =>
+        /^[*✦•·\-—~\s]{3,}$/.test(s) ? '<p class="ayrac">✦ ✦ ✦</p>'
+        : s.startsWith('> ') ? `<p class="ortala">${kacis(s.slice(2))}</p>`
+        : `<p>${kacis(s)}</p>`
+      ).join('');
+      Okunma.say(kId, no);
+      window.BOLUM = { kitap: kId, no, yer: kId + '/' + b.dosya.split('/').pop().replace(/\.js$/, '') };
+      document.dispatchEvent(new CustomEvent('bolum-hazir', { detail: window.BOLUM }));
+      const kelime = yazi.split(/\s+/).filter(Boolean).length;
+      const sureEl = document.getElementById('sure');
+      sureEl.textContent = (sureEl.parentElement.textContent.trim() ? ' · ' : '') + `yaklaşık ${Math.max(1, Math.round(kelime / 220))} dk okuma`;
+      if (parametre('devam')) {
+        const son = Ilerleme.kitap(kId).son;
+        if (son && son.bolum === no) requestAnimationFrame(() => {
+          window.scrollTo({ top: son.oran * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
+        });
+      }
+      kaydir();
+    };
+    if (!b.dosya) {
+      metinEl.classList.remove('ilk-harf');
+      metinEl.innerHTML = '<p class="yukleniyor">Bu metin çok yakında burada olacak.</p>';
+    } else {
+      const s = document.createElement('script');
+      s.src = b.dosya;
+      s.onerror = () => { metinEl.innerHTML = '<p class="yukleniyor">Bölüm yüklenemedi.</p>'; };
+      document.body.appendChild(s);
+    }
+
+    /* --- İlerleme çubuğu, menünün gizlenmesi, kayıt --- */
+    const bar = document.getElementById('ilerleme'), ust = document.getElementById('ust');
+    let sonY = 0, kayitZ;
+    function kaydir() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const oran = max > 0 ? Math.min(1, scrollY / max) : 0;
+      bar.style.width = (oran * 100) + '%';
+      ust.classList.toggle('gizli', scrollY > sonY && scrollY > 200 && !panel.classList.contains('acik'));
+      sonY = scrollY;
+      if (b.dosya && metinEl.querySelector('p:not(.yukleniyor)')) {
+        clearTimeout(kayitZ);
+        kayitZ = setTimeout(() => Ilerleme.kaydet(kId, no, oran), 400);
+      }
+    }
+    window.addEventListener('scroll', kaydir, { passive: true });
+  })();
+  </script>
+</body>
+</html>

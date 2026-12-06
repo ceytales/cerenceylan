@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceren Ceylan</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-sayfa="kitap" data-arka="zambak">
+  <header data-ust></header>
+
+  <main id="kitap"></main>
+
+  <footer data-alt></footer>
+
+  <script src="js/veri.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const id = parametre('k');
+    const k = KITAPLAR[id];
+    const yer = document.getElementById('kitap');
+    if (!k || k.vitrindeGizle) { location.replace('index.html'); return; }
+    document.title = `${k.ad} | Ceren Ceylan`;
+
+    const ilerleme = Ilerleme.kitap(id);
+    const yayinda = k.bolumler.map((b, i) => ({ ...b, no: i + 1 })).filter(b => b.dosya);
+    const ilk = yayinda[0];
+    const son = ilerleme.son && k.bolumler[ilerleme.son.bolum - 1];
+
+    const p = arr => (arr || []).map(t => `<p>${kacis(t)}</p>`).join('');
+    // Arka kapak: '---' satırı ayraç olur, ondan sonrakiler küçük not olarak görünür
+    const arkaKapak = arr => {
+      let not = false;
+      return arr.map(t => {
+        if (t.trim() === '---') { not = true; return '<p class="ayrac">✦</p>'; }
+        let h = kacis(t).replace(/^!!!\s*(.+?)\s*!!!\s*/, '<b class="dikkat">$1</b>');
+        return `<p${not ? ' class="not"' : ''}>${h}</p>`;
+      }).join('');
+    };
+
+    yer.innerHTML = `
+      <section class="kitap-ust dar">
+        <img class="kapak-buyuk belir" src="${k.kapak}" alt="${kacis(k.ad)} kapağı">
+        <a class="yazar-mini belir" href="hakkimda.html">
+          <img src="img/profil-kucuk.jpg" alt="">
+          <span>${kacis(SITE.yazar)}</span>
+        </a>
+        <div class="istatistik belir">
+          <div><b id="okunma">${Okunma.bicim(k.okunmaBaslangic || 0)}</b><span>Okunma</span></div>
+          <div><b>${k.bolumler.filter(b => !b.sayilmaz).length}</b><span>Bölüm</span></div>
+        </div>
+        <h1 class="kitap-adi belir">${kacis(k.ad)}</h1>
+        ${k.altBaslik ? `<div class="kitap-alt belir">${kacis(k.altBaslik)}</div>` : ''}
+      </section>
+
+      <section class="dar">
+        ${k.giris && k.giris.length ? `<div class="kitap-giris belir">${p(k.giris)}</div>` : ''}
+        ${k.ozet && k.ozet.length ? `<div class="ozet belir">${arkaKapak(k.ozet)}</div>` : ''}
+        ${k.ithaf ? `<p class="ithaf belir">${kacis(k.ithaf)}</p>` : ''}
+        <div class="kitap-dugmeler belir">
+          ${son
+            ? `<a class="dugme" href="oku.html?k=${id}&b=${ilerleme.son.bolum}&devam=1">DEVAM ET</a>
+               <a class="dugme ikincil" href="oku.html?k=${id}&b=${ilk.no}">BAŞTAN OKU</a>`
+            : ilk ? `<a class="dugme" href="oku.html?k=${id}&b=${ilk.no}">OKU</a>` : ''}
+        </div>
+        ${son ? `<p class="ithaf" style="font-size:1rem;color:var(--cok-soluk);margin-top:18px">Kaldığın yer: ${kacis(son.ad)}</p>` : ''}
+
+        <h2 class="ara-baslik">BÖLÜMLER</h2>
+        <ul class="bolum-listesi belir">
+          ${k.bolumler.map((b, i) => {
+            const no = i + 1;
+            const okundu = ilerleme.okunan.includes(no) ? '<span class="okundu-isareti">okundu</span>' : '';
+            return b.dosya
+              ? `<li><a href="oku.html?k=${id}&b=${no}"><span>${b.etiket ? `<small class="etiket">${kacis(b.etiket)}</small>` : ''}${kacis(b.ad)}${okundu}</span><span class="tarih">${kacis(b.tarih || '')}</span></a></li>`
+              : `<li><div class="kilitli"><span>${kacis(b.ad)}<em>YAKINDA</em></span><span class="tarih">${kacis(b.tarih || '')}</span></div></li>`;
+          }).join('')}
+        </ul>
+      </section>`;
+    belirmeKur();
+    Okunma.getir(id).then(n => { document.getElementById('okunma').textContent = Okunma.bicim(n); });
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// Ceren Ceylan — paragraf yorumları güvenlik kuralları
+// Bu dosyanın tamamını Firebase konsolunda Firestore > Kurallar (Rules) sekmesine yapıştır ve "Yayınla"ya bas.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Yorum silebilen tek hesap
+    function yonetici() {
+      return request.auth != null
+        && request.auth.token.email == "cerenceylanorhan@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    function sinirYolu() {
+      return /databases/$(db)/documents/sinir/$(request.auth.uid);
+    }
+
+    match /yorumlar/{id} {
+      // Yorumları herkes okuyabilir
+      allow read: if true;
+
+      // Yorumu yalnızca yönetici silebilir; kimse düzenleyemez
+      allow update: if false;
+      allow delete: if yonetici();
+
+      // Yeni yorum: doğru alanlar, makul uzunluk, aynı okurdan en fazla 20 saniyede bir yorum
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['yer', 'p', 'ad', 'metin', 'uid', 'zaman'])
+        && request.resource.data.keys().hasAll(['yer', 'p', 'ad', 'metin', 'uid', 'zaman'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.zaman == request.time
+        && request.resource.data.yer is string && request.resource.data.yer.size() > 0 && request.resource.data.yer.size() <= 60
+        && request.resource.data.p is string && request.resource.data.p.size() > 0 && request.resource.data.p.size() <= 20
+        && request.resource.data.ad is string && request.resource.data.ad.size() > 0 && request.resource.data.ad.size() <= 30
+        && request.resource.data.metin is string && request.resource.data.metin.size() > 0 && request.resource.data.metin.size() <= 1000
+        && getAfter(sinirYolu()).data.son == request.time
+        && (!exists(sinirYolu()) || get(sinirYolu()).data.son < request.time - duration.value(20, 's'));
+    }
+
+    // Okur başına son yorum zamanı (hız sınırı için)
+    match /sinir/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['son'])
+        && request.resource.data.son == request.time;
+    }
+  }
+}
