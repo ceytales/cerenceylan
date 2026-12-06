@@ -199,6 +199,8 @@
   };
 
   window.parametre = ad => new URLSearchParams(location.search).get(ad);
+  // Yabancı dilde bölüm adları (ör. Mila Mi Sestro) büyük harfe Türkçe kuralla çevrilmesin diye
+  window.bolumAdi = b => b.dil ? `<span lang="${kacis(b.dil)}">${kacis(b.ad)}</span>` : kacis(b.ad);
   window.kacis = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   document.addEventListener('DOMContentLoaded', () => {

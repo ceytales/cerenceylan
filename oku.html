@@ -105,17 +105,17 @@
     geriLink.href = geriHref; geriLink.textContent = k.ad;
     document.getElementById('bas').innerHTML = `
       <a class="kitap" href="${geriHref}">${kacis(k.ad)}</a>
-      <h1>${kacis(b.ad)}</h1>
+      <h1>${bolumAdi(b)}</h1>
       <div class="bilgi">${kacis(b.etiket !== undefined ? b.etiket : (deneme ? '' : `${no}. Bölüm`))}${b.tarih ? ' · ' + kacis(b.tarih) : ''}<span id="sure"></span></div>
       <div class="cizgi"></div>`;
 
     /* --- Önceki / sonraki --- */
     const komsu = yon => { for (let i = no - 1 + yon; i >= 0 && i < k.bolumler.length; i += yon) if (k.bolumler[i].dosya) return i + 1; return null; };
     const onceki = komsu(-1), sonraki = komsu(1);
-    const link = (n, ad, cls) => `<a class="${cls}" href="oku.html?k=${kId}&b=${n}"><small>${cls === 'sonraki' ? 'SONRAKİ ›' : '‹ ÖNCEKİ'}</small><span>${kacis(ad)}</span></a>`;
+    const link = (n, bl, cls) => `<a class="${cls}" href="oku.html?k=${kId}&b=${n}"><small>${cls === 'sonraki' ? 'SONRAKİ ›' : '‹ ÖNCEKİ'}</small><span>${bolumAdi(bl)}</span></a>`;
     document.getElementById('gecis').innerHTML =
-      (onceki ? link(onceki, k.bolumler[onceki - 1].ad, 'onceki') : '') +
-      (sonraki ? link(sonraki, k.bolumler[sonraki - 1].ad, 'sonraki')
+      (onceki ? link(onceki, k.bolumler[onceki - 1], 'onceki') : '') +
+      (sonraki ? link(sonraki, k.bolumler[sonraki - 1], 'sonraki')
                : `<a class="sonraki" href="${geriHref}"><small>${deneme ? 'TÜM DENEMELER ›' : 'BÖLÜMLER ›'}</small><span>${kacis(k.ad)}</span></a>`);
     document.addEventListener('keydown', e => {
       if (e.target.closest('input, textarea')) return;

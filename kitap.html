@@ -90,8 +90,8 @@
             const no = i + 1;
             const okundu = ilerleme.okunan.includes(no) ? '<span class="okundu-isareti">okundu</span>' : '';
             return b.dosya
-              ? `<li><a href="oku.html?k=${id}&b=${no}"><span>${b.etiket ? `<small class="etiket">${kacis(b.etiket)}</small>` : ''}${kacis(b.ad)}${okundu}</span><span class="tarih">${kacis(b.tarih || '')}</span></a></li>`
-              : `<li><div class="kilitli"><span>${kacis(b.ad)}<em>YAKINDA</em></span><span class="tarih">${kacis(b.tarih || '')}</span></div></li>`;
+              ? `<li><a href="oku.html?k=${id}&b=${no}"><span>${b.etiket ? `<small class="etiket">${kacis(b.etiket)}</small>` : ''}${bolumAdi(b)}${okundu}</span><span class="tarih">${kacis(b.tarih || '')}</span></a></li>`
+              : `<li><div class="kilitli"><span>${bolumAdi(b)}<em>YAKINDA</em></span><span class="tarih">${kacis(b.tarih || '')}</span></div></li>`;
           }).join('')}
         </ul>
       </section>`;

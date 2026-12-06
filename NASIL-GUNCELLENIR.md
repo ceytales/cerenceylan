@@ -9,6 +9,7 @@
    `{ ad: "“Her Rüya Son Bulur”", tarih: "09.02.2024", dosya: "icerik/huma/bolum-6.js" }`
 
 `dosya` boşsa bölüm listede **YAKINDA** etiketiyle görünür.
+Bölüm adı yabancı dildeyse (ör. Mila Mi Sestro) `dil: "en"` ekle; böylece büyük harfte i'ler İ yerine I olur.
 `etiket` bölüm adının üstündeki küçük yazıdır (ör. "XII. Bölüm"). `sayilmaz: true` olanlar (Ön Söz, Giriş, Teşekkür) bölüm sayısına katılmaz.
 
 ## Deneme eklemek
