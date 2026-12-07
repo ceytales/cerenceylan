@@ -94,9 +94,10 @@ window.KITAPLAR = {
     vitrindeGizle: true,
     bolumler: [
       { ad: "“Hiç Gitmeyecek Sandıklarımız”", dosya: "icerik/denemeler/deneme-1.js" },
-      { ad: "“Tekrar Güzel Olmak İstemek”", dosya: "icerik/denemeler/deneme-2.js" },
       { ad: "“Ailenin Gözdesi Olmaktan Azlimi İstiyorum”", dosya: "icerik/denemeler/deneme-3.js" },
-      { ad: "“Tek Bir Yol Var, Seçersen Kaybedeceğini Bildiğin Ama Tek Olan Bir Yol”", dosya: "icerik/denemeler/deneme-4.js" }
+      { ad: "“Tek Bir Yol Var, Seçersen Kaybedeceğini Bildiğin Ama Tek Olan Bir Yol”", dosya: "icerik/denemeler/deneme-4.js" },
+      { ad: "“Uyandım, Keşke Uyanmasaydım. Kimsesizliğimle Rüyamda Barışmıştım.”", dosya: "icerik/denemeler/deneme-5.js" },
+      { ad: "“Olmak İstediğim Noktayı Kaybettim”", dosya: "icerik/denemeler/deneme-6.js" }
     ]
   }
 };
