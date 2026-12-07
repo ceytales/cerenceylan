@@ -214,6 +214,7 @@ body.menu-acik .menu-ac span:nth-child(3) { top: 22px; transform: rotate(-45deg)
 .kitap-kart.aktif { opacity: 1; transform: none; pointer-events: auto; }
 .kitap-kart.cikis { transform: translateX(-40px) rotateY(12deg); }
 .kitap-kart img {
+  display: block; margin: 0 auto;
   width: clamp(220px, 24vw, 360px); aspect-ratio: 1656 / 2558; object-fit: cover;
   border-radius: 4px;
   box-shadow: 0 30px 70px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04);
