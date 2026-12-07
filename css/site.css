@@ -542,3 +542,8 @@ body[data-sayfa="hakkimda"] .zambak { opacity: .4; }
 .ozet p.ayrac { text-align: center; color: var(--soluk); letter-spacing: .4em; margin: 34px 0 10px; }
 .ozet p.not { text-align: center; font-size: 1rem; line-height: 1.75; color: var(--soluk); font-style: italic; margin: 14px 0; }
 .ozet p.not .dikkat { display: block; font-style: normal; font-family: var(--baslik); letter-spacing: .22em; text-transform: uppercase; color: var(--gul); margin-bottom: 4px; }
+
+/* Telefonda "DENEMELER" başlığı kutudan taşmasın */
+@media (max-width: 640px) {
+  .deneme-panel .sayfa-basligi { font-size: clamp(1.9rem, 10vw, 2.6rem); letter-spacing: .18em; }
+}

@@ -39,13 +39,51 @@
   <script src="js/veri.js"></script>
   <script src="js/site.js"></script>
   <script>
+  let listeHazir;
+  window.denemeListesi = new Promise(r => { listeHazir = r; });
   document.addEventListener('DOMContentLoaded', () => {
     const d = KITAPLAR.deneme;
     document.getElementById('liste').innerHTML = d.bolumler.map((b, i) => b.dosya
-      ? `<li><a href="oku.html?k=deneme&b=${i + 1}"><span>${kacis(b.ad)}</span><span class="tarih">${kacis(b.tarih || '')}</span></a></li>`
+      ? `<li><a href="oku.html?k=deneme&b=${i + 1}"><span>${kacis(b.ad)}</span><span class="tarih sayilar" data-dosya="${kacis(b.dosya.split('/').pop().replace(/\.js$/, ''))}"></span></a></li>`
       : `<li><div class="kilitli"><span>${kacis(b.ad)}<em>YAKINDA</em></span></div></li>`
     ).join('');
+
+    // Her denemenin okunma sayısı
+    document.querySelectorAll('.sayilar').forEach(async el => {
+      const n = await Okunma.getir(el.dataset.dosya);
+      el.dataset.okunma = n;
+      denemeSayiYaz(el);
+    });
+    listeHazir();
   });
+  window.denemeSayiYaz = el => {
+    const parca = [];
+    if (el.dataset.okunma !== undefined) parca.push(`${Okunma.bicim(+el.dataset.okunma)} okunma`);
+    if (+el.dataset.yorum > 0) parca.push(`${el.dataset.yorum} yorum`);
+    el.textContent = parca.join(' · ');
+  };
+  </script>
+  <script src="js/firebase-ayar.js"></script>
+  <script type="module">
+    // Her denemeye yazılmış yorum sayısı (Firebase ayarı yoksa hiçbir şey yapmaz)
+    const AYAR = window.FIREBASE_AYAR;
+    if (AYAR) {
+      const SURUM = '10.12.2';
+      const [{ initializeApp }, fs] = await Promise.all([
+        import(`https://www.gstatic.com/firebasejs/${SURUM}/firebase-app.js`),
+        import(`https://www.gstatic.com/firebasejs/${SURUM}/firebase-firestore.js`)
+      ]);
+      const db = fs.getFirestore(initializeApp(AYAR));
+      await window.denemeListesi;
+      document.querySelectorAll('.sayilar').forEach(async el => {
+        try {
+          const q = fs.query(fs.collection(db, 'yorumlar'), fs.where('yer', '==', 'deneme/' + el.dataset.dosya));
+          const s = await fs.getCountFromServer(q);
+          el.dataset.yorum = s.data().count;
+          window.denemeSayiYaz(el);
+        } catch {}
+      });
+    }
   </script>
 </body>
 </html>

@@ -106,7 +106,7 @@
     document.getElementById('bas').innerHTML = `
       <a class="kitap" href="${geriHref}">${kacis(k.ad)}</a>
       <h1>${bolumAdi(b)}</h1>
-      <div class="bilgi">${kacis(b.etiket !== undefined ? b.etiket : (deneme ? '' : `${no}. Bölüm`))}${b.tarih ? ' · ' + kacis(b.tarih) : ''}<span id="sure"></span></div>
+      <div class="bilgi">${kacis(b.etiket !== undefined ? b.etiket : (deneme ? '' : `${no}. Bölüm`))}${b.tarih ? ' · ' + kacis(b.tarih) : ''}<span id="sure"></span>${deneme ? '<span id="okunma-deneme"></span>' : ''}</div>
       <div class="cizgi"></div>`;
 
     /* --- Önceki / sonraki --- */
@@ -133,8 +133,18 @@
         : s.startsWith('> ') ? `<p class="ortala">${kacis(s.slice(2))}</p>`
         : `<p>${kacis(s)}</p>`
       ).join('');
-      Okunma.say(kId, no);
-      window.BOLUM = { kitap: kId, no, yer: kId + '/' + b.dosya.split('/').pop().replace(/\.js$/, '') };
+      const dosyaAdi = b.dosya.split('/').pop().replace(/\.js$/, '');
+      if (deneme) {
+        // Her denemenin okunması ayrı sayılır (ör. "deneme-5"); sayı başlığın altında görünür
+        Okunma.say(dosyaAdi, 1);
+        Okunma.getir(dosyaAdi).then(n => {
+          const el = document.getElementById('okunma-deneme');
+          if (el) el.textContent = ` · ${Okunma.bicim(n)} okunma`;
+        });
+      } else {
+        Okunma.say(kId, no);
+      }
+      window.BOLUM = { kitap: kId, no, yer: kId + '/' + dosyaAdi };
       document.dispatchEvent(new CustomEvent('bolum-hazir', { detail: window.BOLUM }));
       const kelime = yazi.split(/\s+/).filter(Boolean).length;
       const sureEl = document.getElementById('sure');
